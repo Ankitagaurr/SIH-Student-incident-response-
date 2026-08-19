@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071320" />
+    <title>Campus Command Center</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="bubble-field" aria-hidden="true"></canvas>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#command" aria-label="Campus Command Center home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>CAMPUS <b>COMMAND</b><small>INCIDENT MANAGEMENT</small></span>
+        </a>
+        <nav>
+          <button class="nav-item active" data-view="command"><span>⌘</span> Command Center</button>
+          <button class="nav-item" data-view="incidents"><span>◈</span> Incidents <em id="incident-nav-count">03</em></button>
+          <button class="nav-item" data-view="resources"><span>◌</span> Resources</button>
+          <button class="nav-item" data-view="analytics"><span>⌁</span> Analytics</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="operator"><span class="avatar">AM</span><span><b>Admin Manager</b><small>Operations control</small></span><span class="chevron">⌄</span></div>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div class="crumb"><span>COMMAND CENTER</span><i></i><span id="header-context">LIVE OPERATIONS</span></div>
+          <div class="top-actions">
+            <div class="live-indicator"><span></span> SYSTEM LIVE <small>Last sync just now</small></div>
+            <button class="icon-button" title="Notifications" aria-label="Notifications">♧<b>3</b></button>
+            <button class="icon-button" title="Help" aria-label="Help">?</button>
+          </div>
+        </header>
+
+        <section id="command-view" class="view active-view">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">LIVE CAMPUS OPERATIONS</p>
+              <h1>Campus Command Center</h1>
+              <p class="subtitle" id="hero-subtitle">All systems operating normally. Monitor live campus conditions below.</p>
+            </div>
+            <div class="primary-actions">
+              <button id="reset-demo" class="button ghost" title="Reset the deterministic demonstration">↻ Reset demo</button>
+              <button id="main-action" class="button critical"><span>＋</span> Trigger medical emergency</button>
+            </div>
+          </div>
+
+          <section class="metrics" aria-label="Campus status summary">
+            <article class="metric-card campus-status">
+              <span class="metric-icon shield">◈</span><div><p>Campus status</p><strong id="campus-state">Stable</strong><small id="campus-state-detail"><span class="dot green"></span> No critical incidents</small></div>
+            </article>
+            <article class="metric-card"><span class="metric-icon coral">!</span><div><p>Active incidents</p><strong id="active-count">03</strong><small><span class="trend">+1</span> from last hour</small></div></article>
+            <article class="metric-card"><span class="metric-icon blue">◌</span><div><p>Resources available</p><strong id="available-count">18</strong><small>of 31 total resources</small></div></article>
+            <article class="metric-card"><span class="metric-icon purple">◷</span><div><p>Avg. response time</p><strong id="response-time">04:18</strong><small><span class="trend">↓ 12%</span> vs. campus baseline</small></div></article>
+          </section>
+
+          <section class="command-grid">
+            <article class="panel map-panel">
+              <div class="panel-header">
+                <div><p class="eyebrow">LIVE VISUALIZATION</p><h2>Campus Operations Map</h2></div>
+                <div class="map-legend"><span><i class="legend-dot green"></i> Normal</span><span><i class="legend-dot red"></i> Incident</span><span><i class="legend-dot blue"></i> Responding</span></div>
+              </div>
+              <div class="map-stage" id="map-stage" aria-label="Interactive campus operations map">
+                <div class="map-grid"></div>
+                <span class="compass">N<span>⌃</span></span>
+                <div class="map-label north">NORTH GATE</div>
+                <div class="road road-one"></div><div class="road road-two"></div><div class="road road-three"></div>
+                <div class="building block-d" data-location="Block D"><span class="building-code">D</span><b>BLOCK D</b><small>Admin &amp; services</small><i class="location-state"></i></div>
+                <div class="building block-b" data-location="Block B"><span class="building-code">B</span><b>BLOCK B</b><small>Engineering labs</small><i class="location-state"></i></div>
+                <div class="building block-a" data-location="Block A"><span class="building-code">A</span><b>BLOCK A</b><small>Academic block</small><i class="location-state"></i></div>
+                <div class="building block-c" data-location="Block C"><span class="building-code">C</span><b>BLOCK C</b><small>Seminar halls</small><i class="location-state"></i></div>
+                <div class="building sports" data-location="Sports Complex"><span class="building-code">S</span><b>SPORTS</b><small>Complex</small><i class="location-state"></i></div>
+                <div class="incident-pin" id="incident-pin" aria-label="Critical medical incident in Block A"><span class="pin-pulse"></span><span class="pin-core">+</span><label>MEDICAL<br/>EMERGENCY</label></div>
+                <div class="resource-node team-a" id="team-a-map"><span>✚</span><label>MEDICAL<br/>TEAM A</label></div>
+                <div class="resource-node team-b" id="team-b-map"><span>✚</span><label>MEDICAL<br/>TEAM B</label></div>
+                <svg id="response-path" class="response-path" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true"><path id="path-a" d="M 772 388 C 700 410, 632 350, 565 270"/><path id="path-b" d="M 185 405 C 330 440, 430 370, 565 270"/></svg>
+                <div class="map-status" id="map-status"><span class="dot green"></span><b>LIVE CAMPUS TOPOLOGY</b><small>5 monitored zones</small></div>
+              </div>
+              <footer class="map-footer"><span>● <b>05</b> monitored locations</span><span>◌ <b id="map-resource-count">18</b> resources available</span><span>◈ live status feed active</span></footer>
+            </article>
+
+            <aside class="right-stack">
+              <article class="panel active-incident-panel">
+                <div class="panel-header compact"><div><p class="eyebrow">PRIORITY QUEUE</p><h2>Active Incidents <span id="queue-count">03</span></h2></div><button class="text-button" data-goto="incidents">View all →</button></div>
+                <div id="incident-queue" class="incident-queue"></div>
+              </article>
+              <article class="panel resource-summary">
+                <div class="panel-header compact"><div><p class="eyebrow">RESOURCE HEALTH</p><h2>Response capacity</h2></div><button class="text-button" data-goto="resources">Details →</button></div>
+                <div class="resource-bar"><div><span><i class="legend-dot green"></i> Available</span><b id="available-small">18</b></div><div><span><i class="legend-dot blue"></i> Assigned</span><b id="assigned-small">07</b></div><div><span><i class="legend-dot orange"></i> Busy</span><b>04</b></div><div><span><i class="legend-dot gray"></i> Offline</span><b id="offline-small">02</b></div></div>
+                <div class="capacity-meter"><i id="capacity-available"></i><i></i><i></i><i></i></div>
+              </article>
+            </aside>
+          </section>
+
+          <section class="lower-grid">
+            <article class="panel workflow-panel">
+              <div class="panel-header compact"><div><p class="eyebrow">DEMONSTRATION WORKFLOW</p><h2>Incident response lifecycle</h2></div><span class="workflow-badge" id="workflow-badge">READY</span></div>
+              <ol class="lifecycle" id="lifecycle">
+                <li data-step="reported"><span>1</span><b>Reported</b><small>Signal detected</small></li>
+                <li data-step="prioritized"><span>2</span><b>Prioritized</b><small>Criticality assessed</small></li>
+                <li data-step="assigned"><span>3</span><b>Assigned</b><small>Best team selected</small></li>
+                <li data-step="responding"><span>4</span><b>Responding</b><small>Team en route</small></li>
+                <li data-step="resolved"><span>5</span><b>Resolved</b><small>Incident closed</small></li>
+              </ol>
+              <div id="explainable-card" class="explainable-card">
+                <span class="explain-icon">⌁</span><div><b>Rule-based response matching</b><p>The system ranks teams by capability match, availability, proximity, and workload — with every recommendation explainable.</p></div><button id="details-button" class="text-button">See scoring →</button>
+              </div>
+            </article>
+            <article class="panel activity-panel">
+              <div class="panel-header compact"><div><p class="eyebrow">SYSTEM ACTIVITY</p><h2>Recent actions</h2></div><span class="activity-live"><i></i> LIVE</span></div>
+              <div id="activity-feed" class="activity-feed"></div>
+            </article>
+          </section>
+        </section>
+
+        <section id="incidents-view" class="view">
+          <div class="page-heading compact-heading"><div><p class="eyebrow">INCIDENT CONTROL</p><h1>Incident Queue</h1><p class="subtitle">Prioritized records across all monitored campus zones.</p></div><button id="incident-create" class="button critical">＋ New incident</button></div>
+          <article class="panel table-panel"><div class="table-toolbar"><div class="filter-group"><button class="filter selected">All</button><button class="filter">Critical</button><button class="filter">Open</button></div><label class="search">⌕ <input placeholder="Search incident, location, ID" /></label></div><div class="data-table-wrap"><table><thead><tr><th>Incident</th><th>Location</th><th>Priority</th><th>Affected</th><th>Assigned resource</th><th>Status</th><th></th></tr></thead><tbody id="incidents-table"></tbody></table></div></article>
+        </section>
+
+        <section id="resources-view" class="view">
+          <div class="page-heading compact-heading"><div><p class="eyebrow">RESPONSE CAPACITY</p><h1>Campus Resources</h1><p class="subtitle">Live availability and capability coverage for operational teams.</p></div><button class="button ghost" id="resource-refresh">↻ Refresh availability</button></div>
+          <section id="resource-cards" class="resource-cards"></section>
+        </section>
+
+        <section id="analytics-view" class="view">
+          <div class="page-heading compact-heading"><div><p class="eyebrow">OPERATIONAL INSIGHTS</p><h1>Response Analytics</h1><p class="subtitle">A lightweight view of mock response performance for this prototype.</p></div></div>
+          <section class="analytics-grid"><article class="panel chart-card"><p class="eyebrow">INCIDENTS BY TYPE</p><h2>Week-to-date volume</h2><div class="bar-chart"><div><span style="height:46%"></span><b>Mon</b></div><div><span style="height:68%"></span><b>Tue</b></div><div><span style="height:39%"></span><b>Wed</b></div><div><span style="height:78%"></span><b>Thu</b></div><div><span style="height:57%"></span><b>Fri</b></div><div><span style="height:31%"></span><b>Sat</b></div><div><span style="height:24%"></span><b>Sun</b></div></div></article><article class="panel insight-card"><span class="metric-icon blue">⌁</span><p class="eyebrow">RESPONSE PATTERN</p><h2>Medical coverage is strongest near Block A</h2><p>Medical Team A can reach Block A in under 3 minutes under normal conditions. Reassignment continuity is available through Team B.</p><span class="tag info">Mock insight</span></article></section>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <article class="detail-modal"><button class="modal-close" id="modal-close" aria-label="Close incident detail">×</button><p class="eyebrow">INCIDENT #104 · DECISION EXPLAINER</p><h2 id="modal-title">Medical Emergency — Block A</h2><div id="modal-content"></div></article>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

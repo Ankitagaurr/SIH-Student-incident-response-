@@ -1,0 +1,52 @@
+{
+  "incidents": [
+    {
+      "id": "103",
+      "title": "Equipment Failure",
+      "location": "Lab 3 · Block B",
+      "priority": "High",
+      "affected": 24,
+      "assigned": "Facilities Unit 2",
+      "status": "In progress",
+      "time": "10:08",
+      "requiredCapability": "Infrastructure Response"
+    },
+    {
+      "id": "102",
+      "title": "Room Change Request",
+      "location": "Seminar Hall · Block C",
+      "priority": "Medium",
+      "affected": 42,
+      "assigned": "Academic Support",
+      "status": "Assigned",
+      "time": "09:54",
+      "requiredCapability": "Academic Operations"
+    },
+    {
+      "id": "101",
+      "title": "Network Service Alert",
+      "location": "Block D",
+      "priority": "Medium",
+      "affected": 18,
+      "assigned": "IT Response 1",
+      "status": "Responding",
+      "time": "09:42",
+      "requiredCapability": "Network & Systems"
+    }
+  ],
+  "resources": [
+    { "id": "M-A", "name": "Medical Team A", "type": "Emergency Medical", "location": "Health Centre", "distance": "0.8 km", "status": "Available", "workload": "Clear", "score": 98, "initials": "MA" },
+    { "id": "M-B", "name": "Medical Team B", "type": "Emergency Medical", "location": "South Gate", "distance": "2.1 km", "status": "Available", "workload": "Clear", "score": 89, "initials": "MB" },
+    { "id": "M-C", "name": "Medical Team C", "type": "Emergency Medical", "location": "Block A", "distance": "0.5 km", "status": "Busy", "workload": "Active call", "score": 66, "initials": "MC" },
+    { "id": "F-2", "name": "Facilities Unit 2", "type": "Infrastructure Response", "location": "Block B", "distance": "0.4 km", "status": "Assigned", "workload": "Lab 3", "score": 55, "initials": "F2" },
+    { "id": "S-1", "name": "Campus Security 1", "type": "Security & Crowd Support", "location": "North Gate", "distance": "1.2 km", "status": "Available", "workload": "Clear", "score": 62, "initials": "S1" },
+    { "id": "I-1", "name": "IT Response 1", "type": "Network & Systems", "location": "Block D", "distance": "0.2 km", "status": "Responding", "workload": "Network alert", "score": 42, "initials": "I1" }
+  ],
+  "locations": [
+    { "name": "Block A", "coordinates": [53, 56], "capacity": 620, "incidentCount": 0 },
+    { "name": "Block B", "coordinates": [43, 13], "capacity": 480, "incidentCount": 1 },
+    { "name": "Block C", "coordinates": [77, 24], "capacity": 380, "incidentCount": 1 },
+    { "name": "Block D", "coordinates": [11, 26], "capacity": 290, "incidentCount": 1 },
+    { "name": "Sports Complex", "coordinates": [19, 66], "capacity": 900, "incidentCount": 0 }
+  ]
+}
